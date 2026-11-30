@@ -14,6 +14,9 @@ keywords = ['nbdev', 'jupyter', 'notebook', 'python', 'bash']
 classifiers = ["Natural Language :: English", "Intended Audience :: Developers", "Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
 dependencies = ['fastcore']
 
+[project.optional-dependencies]
+dev = ["nbdev[exec]>=3.3.36", "execnb[ipython]>=0.4.0"]
+
 [project.urls]
 Repository = "https://github.com/answerdotai/pshnb"
 Documentation = "https://answerdotai.github.io/pshnb"
@@ -33,6 +36,7 @@ include = ["pshnb"]
 
 [tool.nbdev]
 to_meta = ["export"]
+test_use_ipython = true
 allowed_metadata_keys = ['solveit']
 allowed_cell_metadata_keys = ['solveit_ai']
 nbs_path = '.'

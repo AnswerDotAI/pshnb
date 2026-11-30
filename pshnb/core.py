@@ -40,7 +40,7 @@ class ShellInterpreter:
         self.echo_re = re.compile(fr'^{self.echo}\s*$', flags=re.MULTILINE)
         self.sh.sendline('PROMPT=""')
         self.sh.sendline('PROMPT2=""')
-        self.sh.sendline('export PS1=""')
+        self.sh.sendline('unset PROMPT_COMMAND; export PS1=""')
         self.sh.sendline('export PS2=""')
         self.sh.sendline('set +o vi +o emacs')
         self.wait_echo()
