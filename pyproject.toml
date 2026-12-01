@@ -15,16 +15,15 @@ classifiers = ["Natural Language :: English", "Intended Audience :: Developers",
 dependencies = ['fastcore']
 
 [project.optional-dependencies]
-dev = ["nbdev[exec]>=3.3.36", "execnb[ipython]>=0.4.0"]
+dev = ["fastship", "execnb[ipython]>=0.4.0"]
 
 [project.urls]
 Repository = "https://github.com/answerdotai/pshnb"
 Documentation = "https://answerdotai.github.io/pshnb"
 
-[project.entry-points.nbdev]
+
+[project.entry-points.fastship]
 pshnb = "pshnb._modidx:d"
-
-
 [project.scripts]
 pshnb_install = "pshnb.core:create_ipython_config"
 
@@ -34,14 +33,21 @@ version = {attr = "pshnb.__version__"}
 [tool.setuptools.packages.find]
 include = ["pshnb"]
 
-[tool.nbdev]
-to_meta = ["export"]
-test_use_ipython = true
-allowed_metadata_keys = ['solveit']
-allowed_cell_metadata_keys = ['solveit_ai']
-nbs_path = '.'
-recursive = false
-custom_sidebar = false
-
 [tool.chkstyle]
 skip_paths = ["_modidx.py"]
+
+[tool.fastship]
+to-meta = ["export"]
+test-use-ipython = true
+allowed-metadata-keys = ['solveit']
+allowed-cell-metadata-keys = ['solveit_ai']
+ship-path = '.'
+recursive = false
+math = "dollars"
+title = "pshnb"
+site-url = "https://answerdotai.github.io/pshnb"
+description = "AI magic"
+open-graph = true
+twitter-card = true
+toc = true
+exclude = ["AGENTS.md", "CHANGELOG.md", "LICENSE", "README.md", "dist", "pshnb", "*.egg-info", "pyproject.toml"]
