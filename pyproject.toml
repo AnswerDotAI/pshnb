@@ -15,7 +15,7 @@ dependencies = ['fastcore']
 version = "0.0.4"
 
 [project.optional-dependencies]
-dev = ["fastship", "execnb[ipython]>=0.4.0"]
+dev = ["fastship>=0.1.34", "execnb>=0.4.2"]
 
 [project.urls]
 Repository = "https://github.com/answerdotai/pshnb"
@@ -35,7 +35,6 @@ skip_paths = ["_modidx.py"]
 
 [tool.fastship]
 to-meta = ["export"]
-test-use-ipython = true
 allowed-metadata-keys = ['solveit']
 allowed-cell-metadata-keys = ['solveit_ai']
 ship-path = '.'
