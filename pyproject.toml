@@ -4,7 +4,6 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pshnb"
-dynamic = ["version"]
 description = "AI magic"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -13,6 +12,7 @@ authors = [{name = "Jeremy Howard", email = "info@answer.ai"}]
 keywords = ['nbdev', 'jupyter', 'notebook', 'python', 'bash']
 classifiers = ["Natural Language :: English", "Intended Audience :: Developers", "Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
 dependencies = ['fastcore']
+version = "0.0.4"
 
 [project.optional-dependencies]
 dev = ["fastship", "execnb[ipython]>=0.4.0"]
@@ -26,9 +26,6 @@ Documentation = "https://answerdotai.github.io/pshnb"
 pshnb = "pshnb._modidx:d"
 [project.scripts]
 pshnb_install = "pshnb.core:create_ipython_config"
-
-[tool.setuptools.dynamic]
-version = {attr = "pshnb.__version__"}
 
 [tool.setuptools.packages.find]
 include = ["pshnb"]
