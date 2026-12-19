@@ -2,7 +2,7 @@
 
 NB: this file is designed for an LLM reader, not a human. Add it to your LLM's context and ask it to explain.
 
-`fastship` notebook project (`ship-path = "."`, `test-use-ipython = true`): edit root notebooks, not generated `pshnb/core.py` or `pshnb/_modidx.py`.
+`fastship` notebook project (`ship-path = "."`): edit root notebooks, not generated `pshnb/core.py` or `pshnb/_modidx.py`.
 
 - layout: `00_core.ipynb` (`ShellInterpreter`, `PshMagic`, `create_ipython_config` → `pshnb/core.py`); `index.ipynb` (homepage / `README.md`); `pshnb/__init__.py` (version + re-exports); `pyproject.toml` (`[tool.fastship]`, `pshnb_install` script)
 - `ShellInterpreter`: `pexpect` shell (`bash` or `$SHELL`; `sudo -i` when `sudo=True`), `TERM=dumb`, `stty -echo`, 8-byte hex sentinel for synchronous completion; `__call__` strips echoed command and trailing whitespace

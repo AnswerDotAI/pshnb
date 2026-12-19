@@ -15,7 +15,6 @@ from pathlib import Path
 from getpass import getpass
 from IPython.core.magic import register_cell_magic, no_var_expand
 from IPython.display import display, Javascript
-from IPython.paths import get_ipython_dir
 from IPython.core.interactiveshell import InteractiveShell
 from IPython.core.magic_arguments import magic_arguments, argument
 
@@ -152,6 +151,7 @@ def load_ipython_extension(ipython):
 # %% #66869255
 def create_ipython_config():
     "Called by `pshnb_install` to install magic"
+    from IPython.paths import get_ipython_dir
     ipython_dir = Path(get_ipython_dir())
     cf = ipython_dir/'profile_default'/'ipython_config.py'
     cf.parent.mkdir(parents=True, exist_ok=True)
