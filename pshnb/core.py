@@ -85,7 +85,6 @@ class PshMagic:
         elif args.help: self.help()
         elif args.obj: return self.o
         elif args.cwd and self.o: self.o.sync_cwd()
-        elif args.escape: return self.o.ssh_escape(args.escape[0], ' '.join(args.escape[1:]) or None)
 
 # %% #db7310e3
 @patch
@@ -98,7 +97,6 @@ class PshMagic:
 @argument('-s', '--sudo',    nargs='?', const=True, help='Enable sudo')
 @argument('-S', '--no-sudo',   action='store_true', help='Disable sudo')
 @argument('-c', '--cwd',       action='store_true', help="Sync session's cwd to match pshnb's cwd")
-@argument('-e', '--escape',  nargs='+', help='SSH escape code and optional command')
 @argument('-t', '--timeout',  type=int, help='Set timeout in seconds')
 @argument('command', nargs='*', help='The command to run')
 @no_var_expand
