@@ -2,6 +2,20 @@
 
 <!-- do not remove -->
 
+## 0.0.4
+
+### New Features
+
+- Make pshnb compatible with ipycore by deferring IPython.paths import ([#9](https://github.com/AnswerDotAI/pshnb/pull/9)), thanks to [@jph00](https://github.com/jph00)
+- ssh support ([#8](https://github.com/AnswerDotAI/pshnb/issues/8))
+- Add `sync_cwd` and `-c` ([#7](https://github.com/AnswerDotAI/pshnb/issues/7))
+
+### Bug Fixes
+
+- Preserve shell arguments in bash magics ([#11](https://github.com/AnswerDotAI/pshnb/pull/11)), thanks to [@jph00](https://github.com/jph00)
+- Declare missing pexpect runtime dependency ([#10](https://github.com/AnswerDotAI/pshnb/pull/10)), thanks to [@jph00](https://github.com/jph00)
+
+
 ## 0.0.3
 
 ### New Features
@@ -21,5 +35,3 @@
 ## 0.0.1
 
 - Init working version
-
-
