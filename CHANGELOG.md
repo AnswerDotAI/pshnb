@@ -2,6 +2,13 @@
 
 <!-- do not remove -->
 
+## 0.0.5
+
+### Bug Fixes
+
+- Remove the nonfunctional SSH escape option ([#12](https://github.com/AnswerDotAI/pshnb/pull/12)), thanks to [@jph00](https://github.com/jph00)
+
+
 ## 0.0.4
 
 ### New Features
