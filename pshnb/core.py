@@ -9,13 +9,11 @@ __all__ = ['ShellInterpreter', 'shell_replace', 'PshMagic', 'create_magic', 'loa
 
 # %% #fe6dcafd
 from fastcore.utils import *
-import pexpect, re, os, shutil, time
+import pexpect, re, os, time
 from pexpect import TIMEOUT
 from pathlib import Path
 from getpass import getpass
-from IPython.core.magic import register_cell_magic, no_var_expand
-from IPython.display import display, Javascript
-from IPython.core.interactiveshell import InteractiveShell
+from IPython.core.magic import no_var_expand
 from IPython.core.magic_arguments import magic_arguments, argument
 
 # %% #1aa3ebfd
@@ -50,23 +48,17 @@ class ShellInterpreter:
         self.sh.expect(self.echo_re, timeout=timeout)
         return self.sh.before.lstrip('\r\n').rstrip()
 
-    def _ex(self, s, timeout=None):
-        if timeout is None: timeout=self.timeout
-        if self.debug: print('#', s)
-        self.sh.sendline(s)
-        res = self.wait_echo(timeout=timeout)
-        return res
-        
     def __call__(self, cmd, timeout=None):
-        output = self._ex(cmd.rstrip(), timeout=timeout)
-        # return output.replace(cmd + '\r\n', '', 1).rstrip()
-        return output.rstrip()
+        cmd = cmd.rstrip()
+        if self.debug: print('#', cmd)
+        self.sh.sendline(cmd)
+        return self.wait_echo(self.timeout if timeout is None else timeout)
 
 # %% #691e9513
 @patch
 def sync_cwd(self:ShellInterpreter):
     "Sync session's cwd to match pshnb's cwd"
-    _cwd = self._ex('pwd').strip()
+    _cwd = self('pwd').strip()
     if _cwd != os.getcwd(): os.chdir(_cwd)
 
 # %% #2e6099f1
@@ -84,13 +76,16 @@ class PshMagic:
         self.ssh = ssh
         self.o = ShellInterpreter(sudo=self.sudo, timeout=self.timeout, ssh=ssh)
 
-    def _xpand(self, expand=False): self.expand = expand
-    def _sudo(self, sudo=False):
-        self.sudo = sudo
-        self.o = None
-    def _timeout(self, timeout=5):
-        self.timeout = timeout
-        self.o = None
+    def _option(self, line):
+        args = self.bash.parser.parse_args(line.split())
+        if args.expand or args.no_expand: self.expand = args.expand
+        elif args.sudo or args.no_sudo: self.sudo,self.o = args.sudo or False,None
+        elif args.timeout is not None: self.timeout,self.o = args.timeout,None
+        elif args.reset: self.reset(args.reset if isinstance(args.reset, str) else None)
+        elif args.help: self.help()
+        elif args.obj: return self.o
+        elif args.cwd and self.o: self.o.sync_cwd()
+        elif args.escape: return self.o.ssh_escape(args.escape[0], ' '.join(args.escape[1:]) or None)
 
 # %% #db7310e3
 @patch
@@ -109,33 +104,15 @@ class PshMagic:
 @no_var_expand
 def bash(self:PshMagic, line, cell=None):
     "Run line or cell in persistent shell"
-    if not cell and not line: line = 'echo'
-    if cell: cell = shell_replace(cell, self.shell)
-    if line: line = shell_replace(line, self.shell)
-    args = self.bash.parser.parse_args(line.split())
-    if args.command and not self.o: self.reset(self.ssh)
-    elif not cell:
-        if args.expand:    return self._xpand(True)
-        if args.no_expand: return self._xpand(False)
-        if args.sudo:      return self._sudo (args.sudo if isinstance(args.sudo, str) else True)
-        if args.no_sudo:   return self._sudo (False)
-        if args.timeout:   return self._timeout(args.timeout)
-        if args.reset:     return self.reset(args.reset if isinstance(args.reset, str) else None)
-        if args.help:      return self.help()
-        if args.obj:       return self.o
-        if args.cwd:       return self.o.sync_cwd()
-        if args.escape:
-            escargs = ' '.join(args.escape[1:]) if len(args.escape)>1 else None
-            return self.o.ssh_escape(args.escape[0], escargs)
-        if args.command: cell = ' '.join(args.command)
-    if not cell and line: cell=line
-    disp = True
-    if cell.endswith(';'): disp,cell = False,cell[:-1]
-    try: res = self.o(cell) or None
-    except Exception as e:
+    cmd = cell or line or 'echo'
+    if self.expand: cmd = shell_replace(cmd, self.shell)
+    if not cell and cmd.startswith('-'): return self._option(cmd)
+    if self.o is None: self.reset(self.ssh)
+    try: res = self.o(cmd.removesuffix(';'))
+    except Exception:
         self.o = None
-        raise e from None
-    if disp and res: print(res)
+        raise
+    if res and not cmd.endswith(';'): print(res)
 
 # %% #955c955b
 def create_magic(shell=None):
