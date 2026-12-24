@@ -2,6 +2,13 @@
 
 <!-- do not remove -->
 
+## 0.0.6
+
+### Bug Fixes
+
+- Prevent remote commands from falling back to a local shell ([#13](https://github.com/AnswerDotAI/pshnb/pull/13)), thanks to [@jph00](https://github.com/jph00)
+
+
 ## 0.0.5
 
 ### Bug Fixes
