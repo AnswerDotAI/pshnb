@@ -22,8 +22,8 @@ class ShellInterpreter:
         self.debug,self.timeout = debug,timeout
         if sudo: shell_path = 'sudo -i ' + shell_path
         env = dict(os.environ, TERM='dumb' if dumb else 'xterm')
-        self.sh = pexpect.spawn('bash' if ssh else shell_path, encoding='utf-8', env=env)
-        if ssh: self.sh.sendline(f'ssh -tt {ssh} {shell_path} --norc --noprofile')
+        cmd,args = ('ssh', ['-tt', '--', ssh, shell_path, '--norc', '--noprofile']) if ssh else (shell_path, [])
+        self.sh = pexpect.spawn(cmd, args, encoding='utf-8', env=env)
         if isinstance(sudo,str):
             self.sh.expect('password')
             self.sh.sendline(sudo)
@@ -35,11 +35,7 @@ class ShellInterpreter:
         self.sh.expect('\n')
         self.echo = os.urandom(8).hex()
         self.echo_re = re.compile(fr'^{self.echo}\s*$', flags=re.MULTILINE)
-        self.sh.sendline('PROMPT=""')
-        self.sh.sendline('PROMPT2=""')
-        self.sh.sendline('unset PROMPT_COMMAND; export PS1=""')
-        self.sh.sendline('export PS2=""')
-        self.sh.sendline('set +o vi +o emacs')
+        self.sh.sendline('PROMPT="" PROMPT2=""; unset PROMPT_COMMAND; export PS1="" PS2=""; set +o vi +o emacs')
         self.wait_echo()
 
     def wait_echo(self, timeout=None):
@@ -73,7 +69,7 @@ class PshMagic:
     def __init__(self, shell, sudo=False, timeout=2, expand=True, o=None, ssh=None): store_attr()
     def help (self): self.bash.parser.print_help()
     def reset(self, ssh=None): 
-        self.ssh = ssh
+        self.ssh,self.o = ssh,None
         self.o = ShellInterpreter(sudo=self.sudo, timeout=self.timeout, ssh=ssh)
 
     def _option(self, line):
