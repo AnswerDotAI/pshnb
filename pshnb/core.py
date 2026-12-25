@@ -22,7 +22,8 @@ class ShellInterpreter:
         self.debug,self.timeout = debug,timeout
         if sudo: shell_path = 'sudo -i ' + shell_path
         env = dict(os.environ, TERM='dumb' if dumb else 'xterm')
-        cmd,args = ('ssh', ['-tt', '--', ssh, shell_path, '--norc', '--noprofile']) if ssh else (shell_path, [])
+        if ssh: cmd,args = 'ssh', ['-tt', '--', ssh, shell_path, '--norc', '--noprofile']
+        else: cmd,args = shell_path, []
         self.sh = pexpect.spawn(cmd, args, encoding='utf-8', env=env)
         if isinstance(sudo,str):
             self.sh.expect('password')
@@ -39,8 +40,7 @@ class ShellInterpreter:
         self.wait_echo()
 
     def wait_echo(self, timeout=None):
-        self.sh.sendline('echo')
-        self.sh.sendline('echo '+self.echo)
+        self.sh.sendline('echo; echo '+self.echo)
         self.sh.expect(self.echo_re, timeout=timeout)
         return self.sh.before.lstrip('\r\n').rstrip()
 
